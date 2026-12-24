@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NoPop Store</title>
+<style>
+:root{--navy:#0b1e3a;--navy2:#12294d;--teal:#14c8b8;--teal2:#0ea596;--amber:#ffb703;
+--bg:#f4f7fb;--card:#fff;--text:#14233c;--muted:#5b6b82;--border:#e2e9f2;--radius:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,#0d3b4c);color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(145deg,var(--teal),#0b7f9e);display:grid;place-items:center;font-size:21px;box-shadow:0 4px 14px rgba(20,200,184,.45)}
+.brand h1{margin:0;font-size:23px;font-weight:900;letter-spacing:-.02em}
+.brand h1 .pop{color:var(--teal)}
+.tag{font-size:12px;opacity:.85;margin-top:1px}
+.search{margin-top:13px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:0 14px}
+.search input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:16px;padding:11px 0}
+.search input::placeholder{color:rgba(255,255,255,.65)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip .n{background:var(--amber);color:#3a2a00;border-radius:999px;padding:0 7px;margin-left:5px;font-size:12px;font-weight:800}
+main{padding:8px 16px 90px;max-width:760px;margin:0 auto}
+h2{font-size:17px;margin:20px 0 10px;font-weight:800}
+.rail{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.feat{flex:0 0 76%;max-width:340px;background:linear-gradient(140deg,var(--navy),#0d4a5c);color:#fff;border-radius:var(--radius);padding:16px;cursor:pointer}
+.feat .fi{width:58px;height:58px;border-radius:15px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:30px;overflow:hidden}
+.feat .fi img{width:100%;height:100%;object-fit:cover}
+.feat h3{margin:10px 0 3px;font-size:18px}
+.feat p{margin:0;font-size:13px;opacity:.88;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.grid{display:grid;grid-template-columns:1fr;gap:11px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.card:active{transform:scale(.99)}
+.icon{width:56px;height:56px;flex:0 0 56px;border-radius:15px;background:#eef4fa;display:grid;place-items:center;font-size:28px;overflow:hidden}
+.icon img{width:100%;height:100%;object-fit:cover}
+.meta{flex:1;min-width:0}
+.meta h3{margin:0;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .sub{font-size:12.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pills{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+.pill{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#e8f6f4;color:#087a6e}
+.pill.new{background:#fff3d6;color:#8a5c00}
+.pill.upd{background:#ffe4d6;color:#9a3d00}
+.pill.inst{background:#e6eefc;color:#2456a6}
+.btn{flex:0 0 auto;border:0;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:800;cursor:pointer;background:var(--teal2);color:#fff;min-width:82px}
+.btn.open{background:#e8f6f4;color:#087a6e}
+.btn.update{background:var(--amber);color:#3a2a00}
+.btn:disabled{opacity:.65}
+.banner{background:linear-gradient(120deg,#fff3d6,#ffe9bd);border:1px solid #f2d38a;border-radius:var(--radius);padding:13px 15px;margin-top:14px;font-size:14px;display:none}
+.banner b{display:block;font-size:15px;margin-bottom:2px}
+.banner button{margin-top:9px}
+.empty{text-align:center;color:var(--muted);padding:38px 10px;font-size:14.5px}
+.sheet{position:fixed;inset:0;background:rgba(8,18,36,.55);z-index:40;display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.panel{background:#fff;width:100%;max-height:88vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 18px 30px;animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.panel .top{display:flex;gap:14px;align-items:center}
+.panel .icon{width:72px;height:72px;flex-basis:72px;border-radius:19px;font-size:36px}
+.panel h3{margin:0;font-size:20px}
+.panel .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.panel p.desc{line-height:1.55;font-size:15px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.fact{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:8px 12px;font-size:12.5px}
+.fact b{display:block;font-size:14px}
+.bigbtn{width:100%;padding:15px;font-size:16px;border-radius:14px;margin-top:8px}
+.ghost{width:100%;padding:12px;font-size:14px;border-radius:14px;margin-top:9px;background:none;border:1px solid var(--border);color:var(--text);font-weight:700;cursor:pointer}
+.progress{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:12px;display:none}
+.progress i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+.note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:12px}
+.settings{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-top:22px}
+.row{display:flex;align-items:center;gap:12px;padding:8px 0}
+.row .meta h3{font-size:15px}
+.switch{width:52px;height:30px;flex:0 0 52px;border-radius:99px;background:#cfd9e6;border:0;position:relative;cursor:pointer}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.switch.on{background:var(--teal2)}
+.switch.on::after{left:25px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px 16px 6px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;z-index:60;transition:transform .25s;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark">🛍️</div>
+    <div><h1>No<span class="pop">Pop</span> Store</h1>
+    <div class="tag">AD-FREE GAMES AND APPS · No ads. No popups. Just play.</div></div>
+  </div>
+  <div class="search">🔎<input id="q" type="search" placeholder="Search games &amp; apps…" autocomplete="off"></div>
+</header>
+<nav class="chips" id="chips"></nav>
+<main>
+  <div class="banner" id="updateBanner"></div>
+  <section id="featuredWrap"><h2>⭐ Featured &amp; new</h2><div class="rail" id="rail"></div></section>
+  <h2 id="listTitle">All apps</h2>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">Nothing matches — try another search.</div>
+
+  <section class="settings">
+    <h2 style="margin-top:2px">⚙️ Settings</h2>
+    <div class="row"><div class="meta"><h3>Update notifications</h3>
+      <div class="sub">Once-a-day check for new apps &amp; updates. Android may delay it to save battery — opening the store always checks instantly.</div></div>
+      <button class="switch" id="notifSwitch" aria-label="Toggle update notifications"></button></div>
+    <div class="row"><div class="meta"><h3>Install permission</h3>
+      <div class="sub" id="installPermText">Needed once so NoPop Store can install the apps you pick.</div></div>
+      <button class="btn open" id="installPermBtn">Allow</button></div>
+    <div class="row"><div class="meta"><h3>Catalogue</h3>
+      <div class="sub" id="catStatus">Loading…</div></div>
+      <button class="btn open" id="refreshBtn">Refresh</button></div>
+  </section>
+  <footer><b>NoPop by Maximozzilla</b><br>New games and apps daily · Existing apps upgraded weekly<br>
+  Free forever. No accounts, no tracking in NoPop apps.</footer>
+</main>
+
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var CATALOGUE_URL = "https://minhasar.github.io/nopop/catalogue.json";
+var FALLBACK_URL = "catalogue.json"; // embedded copy, works offline
+var apps = [], installed = {}, filter = "all", query = "", current = null, downloading = {};
+var native = window.NoPopNative || null;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); }, 3200); }
+
+function cmpVer(a,b){
+  function parts(v){ return String(v||"").replace(/[^0-9.]/g,"").split(".")
+    .map(function(x){ return parseInt(x||"0",10)||0; }); }
+  var pa=parts(a), pb=parts(b), n=Math.max(pa.length,pb.length);
+  for(var i=0;i<n;i++){ var d=(pa[i]||0)-(pb[i]||0); if(d) return d; }
+  return 0;
+}
+function stateOf(a){
+  if(a.playStore) return installed[a.pkg] ? "open" : "play";
+  if(!installed[a.pkg]) return "install";
+  return cmpVer(a.version, installed[a.pkg]) > 0 ? "update" : "open";
+}
+function displayName(a){ return (a.cat==="games" ? "NoPop " : "") + a.name; }
+function updatesList(){ return apps.filter(function(a){ return stateOf(a)==="update"; }); }
+
+function iconHtml(a){
+  var img = a.iconUrl ? '<img src="'+esc(a.iconUrl)+'" alt="" loading="lazy" onerror="this.remove()">' : "";
+  return '<div class="icon">'+esc(a.icon||"📦")+img+"</div>";
+}
+function pillsHtml(a){
+  var s=stateOf(a), p="";
+  if(s==="update") p+='<span class="pill upd">⬆ Update '+esc(a.version)+'</span>';
+  else if(s==="open") p+='<span class="pill inst">✓ Installed</span>';
+  if(a.isNew) p+='<span class="pill new">✨ New</span>';
+  if(a.updated && s!=="update") p+='<span class="pill">↻ Upgraded</span>';
+  if(a.featured) p+='<span class="pill">★ Popular</span>';
+  return p ? '<div class="pills">'+p+"</div>" : "";
+}
+function btnHtml(a){
+  var s=stateOf(a), dl=downloading[a.pkg];
+  if(dl!==undefined) return '<button class="btn" disabled>'+dl+'%</button>';
+  if(s==="update") return '<button class="btn update" data-act="get" data-pkg="'+esc(a.pkg)+'">Update</button>';
+  if(s==="open") return '<button class="btn open" data-act="open" data-pkg="'+esc(a.pkg)+'">Open</button>';
+  if(s==="play") return '<button class="btn" data-act="play" data-pkg="'+esc(a.pkg)+'">Get</button>';
+  return '<button class="btn" data-act="get" data-pkg="'+esc(a.pkg)+'">Install</button>';
+}
+
+var CHIPS=[["all","All"],["games","🎮 Games"],["learning","🎓 Learning"],
+           ["tools","🧰 Tools"],["updates","⬆ Updates"],["new","✨ New"]];
+function renderChips(){
+  var n=updatesList().length;
+  $("chips").innerHTML=CHIPS.map(function(c){
+    var badge=(c[0]==="updates"&&n)?'<span class="n">'+n+"</span>":"";
+    return '<button class="chip'+(filter===c[0]?" on":"")+'" data-filter="'+c[0]+'">'+c[1]+badge+"</button>";
+  }).join("");
+}
+function visibleApps(){
+  return apps.filter(function(a){
+    if(filter==="games"||filter==="learning"||filter==="tools"){ if(a.cat!==filter) return false; }
+    if(filter==="updates" && stateOf(a)!=="update") return false;
+    if(filter==="new" && !a.isNew) return false;
+    if(query){
+      var hay=(a.name+" "+a.genre+" "+a.desc).toLowerCase();
+      if(hay.indexOf(query)<0) return false;
+    }
+    return true;
+  });
+}
+function render(){
+  renderChips();
+  var ups=updatesList(), banner=$("updateBanner");
+  if(ups.length && filter!=="updates"){
+    banner.style.display="block";
+    banner.innerHTML="<b>⬆ "+ups.length+" update"+(ups.length>1?"s":"")+" available</b>"+
+      esc(ups.map(function(a){return a.name+" "+a.version;}).join(", "))+
+      '<br><button class="btn update" id="seeUpdates">See updates</button>';
+    $("seeUpdates").onclick=function(){ filter="updates"; render(); window.scrollTo(0,0); };
+  } else banner.style.display="none";
+
+  var feat=apps.filter(function(a){ return a.featured||a.isNew||a.updated; }).slice(0,10);
+  $("featuredWrap").style.display=(filter==="all"&&!query)?"":"none";
+  $("rail").innerHTML=feat.map(function(a){
+    return '<article class="feat" data-open="'+esc(a.pkg)+'"><div class="fi">'+
+      esc(a.icon||"📦")+(a.iconUrl?'<img src="'+esc(a.iconUrl)+'" alt="" onerror="this.remove()">':"")+
+      "</div><h3>"+esc(displayName(a))+"</h3><p>"+esc(a.desc)+"</p>"+pillsHtml(a)+"</article>";
+  }).join("");
+
+  var list=visibleApps();
+  $("listTitle").textContent={all:"All apps",games:"Games",learning:"Learning",
+    tools:"Tools & utilities",updates:"Updates available",new:"New this week"}[filter]||"Apps";
+  $("grid").innerHTML=list.map(function(a){
+    return '<article class="card" data-open="'+esc(a.pkg)+'">'+iconHtml(a)+
+      '<div class="meta"><h3>'+esc(displayName(a))+'</h3><div class="sub">'+
+      esc(a.genre)+" · "+esc(a.version)+" · "+esc(a.size||"")+"</div>"+pillsHtml(a)+"</div>"+
+      btnHtml(a)+"</article>";
+  }).join("");
+  $("empty").style.display=list.length?"none":"block";
+  bindCards();
+  if(current) renderPanel(current, true);
+}
+function bindCards(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open]"),function(el){
+    el.onclick=function(e){
+      if(e.target.closest("[data-act]")) return;
+      openDetail(el.getAttribute("data-open"));
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-act]"),function(el){
+    el.onclick=function(e){ e.stopPropagation(); act(el.getAttribute("data-act"),
+      el.getAttribute("data-pkg")); };
+  });
+}
+function findApp(pkg){ for(var i=0;i<apps.length;i++) if(apps[i].pkg===pkg) return apps[i]; return null; }
+
+function act(action,pkg){
+  var a=findApp(pkg); if(!a) return;
+  if(action==="open"){ if(native) native.openApp(pkg); else toast("Open works in the NoPop Store app"); return; }
+  if(action==="play"){ if(native) native.openUrl(a.url); else window.open(a.url,"_blank"); return; }
+  // install / update
+  if(!native){ window.open(a.downloadUrl,"_blank"); return; }
+  if(!native.canInstallPackages()){
+    toast("Allow NoPop Store to install apps, then tap again");
+    native.openInstallSettings(); return;
+  }
+  downloading[pkg]=0; render();
+  native.downloadAndInstall(pkg, a.downloadUrl, a.apk);
+}
+window.__nopopDownloadProgress=function(pkg,pct){ downloading[pkg]=pct; render(); };
+window.__nopopDownloadDone=function(pkg){ delete downloading[pkg]; render();
+  toast("Downloaded — tap Install to finish"); };
+window.__nopopDownloadError=function(pkg,msg){ delete downloading[pkg]; render(); toast(msg); };
+
+function openDetail(pkg){ current=findApp(pkg); if(!current) return;
+  renderPanel(current); $("sheet").classList.add("open"); }
+function closeDetail(){ current=null; $("sheet").classList.remove("open"); }
+window.__nopopBack=function(){ if(current){ closeDetail(); return true; } return false; };
+$("sheet").addEventListener("click",function(e){ if(e.target===this) closeDetail(); });
+
+function renderPanel(a,keepScroll){
+  var s=stateOf(a), dl=downloading[a.pkg];
+  var mainBtn;
+  if(dl!==undefined) mainBtn='<button class="btn bigbtn" disabled>Downloading… '+dl+'%</button>';
+  else if(s==="update") mainBtn='<button class="btn update bigbtn" data-pact="get">⬆ Update to '+esc(a.version)+'</button>';
+  else if(s==="open") mainBtn='<button class="btn open bigbtn" data-pact="open">Open app</button>';
+  else if(s==="play") mainBtn='<button class="btn bigbtn" data-pact="play">▶ Get it on Google Play</button>';
+  else mainBtn='<button class="btn bigbtn" data-pact="get">⬇ Install free</button>';
+  $("panel").innerHTML=
+    '<div class="top">'+iconHtml(a)+'<div><h3>'+esc(displayName(a))+'</h3>'+
+    '<div class="sub">'+esc(a.genre)+' · by Maximozzilla</div>'+pillsHtml(a)+"</div></div>"+
+    '<p class="desc">'+esc(a.desc)+"</p>"+
+    '<div class="facts"><div class="fact"><b>'+esc(a.version)+'</b>Version</div>'+
+    '<div class="fact"><b>'+esc(a.size||"—")+'</b>Size</div>'+
+    '<div class="fact"><b>'+(installed[a.pkg]?("v"+esc(installed[a.pkg])):"Not installed")+'</b>On this phone</div>'+
+    '<div class="fact"><b>Free</b>No ads · Offline</div></div>'+
+    '<div class="progress" id="dlProg"><i style="width:'+(dl||0)+'%"></i></div>'+
+    mainBtn+
+    '<button class="ghost" data-pact="source">View source &amp; releases on GitHub</button>'+
+    '<button class="ghost" data-pact="close">Close</button>'+
+    '<p class="note">Android will ask you to confirm the install — that is normal for apps '+
+    'installed outside Google Play. NoPop apps have no ads, no accounts and no tracking.</p>';
+  $("dlProg").style.display=dl!==undefined?"block":"none";
+  Array.prototype.forEach.call($("panel").querySelectorAll("[data-pact]"),function(el){
+    el.onclick=function(){
+      var p=el.getAttribute("data-pact");
+      if(p==="close") closeDetail();
+      else if(p==="source"){
+        var u="https://github.com/minhasar/"+a.repo;
+        if(native) native.openUrl(u); else window.open(u,"_blank");
+      } else act(p,a.pkg);
+    };
+  });
+}
+
+function refreshInstalled(){
+  if(!native || !apps.length) return;
+  try{
+    installed=JSON.parse(native.getInstalledVersions(
+      apps.map(function(a){return a.pkg;}).join(","))||"{}");
+  }catch(e){ installed={}; }
+}
+window.__nopopRefreshInstalled=function(){ refreshInstalled(); render(); };
+
+function setCatalogue(data,source){
+  apps=(data&&data.apps)||[];
+  try{ localStorage.setItem("nopop_catalogue",JSON.stringify(data)); }catch(e){}
+  refreshInstalled(); render();
+  $("catStatus").textContent=apps.length+" apps · "+source+
+    (data.updated?" · catalogue "+data.updated:"");
+}
+function loadCatalogue(){
+  // 1) cached copy instantly (offline), 2) live fetch, 3) embedded fallback
+  try{
+    var cached=localStorage.getItem("nopop_catalogue");
+    if(cached) setCatalogue(JSON.parse(cached),"saved copy");
+  }catch(e){}
+  fetch(CATALOGUE_URL,{cache:"no-cache"}).then(function(r){
+    if(!r.ok) throw new Error(r.status); return r.json();
+  }).then(function(d){ setCatalogue(d,"up to date"); })
+  .catch(function(){
+    if(apps.length){ $("catStatus").textContent=apps.length+" apps · offline (saved copy)"; return; }
+    fetch(FALLBACK_URL).then(function(r){ return r.json(); })
+      .then(function(d){ setCatalogue(d,"built-in copy"); })
+      .catch(function(){ $("catStatus").textContent="Catalogue unavailable"; });
+  });
+}
+
+$("q").addEventListener("input",function(){ query=this.value.trim().toLowerCase(); render(); });
+$("chips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-filter]"); if(!b) return;
+  filter=b.getAttribute("data-filter"); render();
+});
+$("refreshBtn").onclick=function(){ loadCatalogue(); toast("Checking for the latest catalogue…"); };
+
+function syncSettings(){
+  var sw=$("notifSwitch");
+  var on=native?native.getNotificationsEnabled():true;
+  sw.classList.toggle("on",!!on);
+  var can=native?native.canInstallPackages():true;
+  $("installPermBtn").textContent=can?"✓ Allowed":"Allow";
+  $("installPermBtn").disabled=!!can;
+}
+$("notifSwitch").onclick=function(){
+  var on=!this.classList.contains("on");
+  if(native) native.setNotificationsEnabled(on);
+  syncSettings();
+  toast(on?"Daily update check on 🔔":"Update notifications off");
+};
+$("installPermBtn").onclick=function(){ if(native) native.openInstallSettings(); };
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden){ refreshInstalled(); render(); syncSettings(); }
+});
+
+loadCatalogue(); syncSettings(); render();
+</script>
+</body>
+</html>

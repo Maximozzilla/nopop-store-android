@@ -180,7 +180,7 @@ public class MainActivity extends Activity {
          */
         @JavascriptInterface
         public void downloadAndInstall(final String pkg, final String url, final String filename) {
-            if (!url.startsWith("https://github.com/minhasar/")) {
+            if (!url.startsWith("https://github.com/maximozzilla/")) {
                 js("window.__nopopDownloadError && __nopopDownloadError("
                         + JSONObject.quote(pkg) + ",'Blocked download source')");
                 return;

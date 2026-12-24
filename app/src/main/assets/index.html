@@ -120,7 +120,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px 16px 6
 
 <script>
 "use strict";
-var CATALOGUE_URL = "https://minhasar.github.io/nopop/catalogue.json";
+var CATALOGUE_URL = "https://maximozzilla.github.io/nopop/catalogue.json";
 var FALLBACK_URL = "catalogue.json"; // embedded copy, works offline
 var apps = [], installed = {}, filter = "all", query = "", current = null, downloading = {};
 var native = window.NoPopNative || null;
@@ -287,7 +287,7 @@ function renderPanel(a,keepScroll){
       var p=el.getAttribute("data-pact");
       if(p==="close") closeDetail();
       else if(p==="source"){
-        var u="https://github.com/minhasar/"+a.repo;
+        var u="https://github.com/maximozzilla/"+a.repo;
         if(native) native.openUrl(u); else window.open(u,"_blank");
       } else act(p,a.pkg);
     };

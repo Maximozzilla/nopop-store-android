@@ -30,7 +30,7 @@ import java.util.List;
  * permission) — the store UI always re-checks live on open.
  */
 public class UpdateCheckReceiver extends BroadcastReceiver {
-    public static final String CATALOGUE_URL = "https://minhasar.github.io/nopop/catalogue.json";
+    public static final String CATALOGUE_URL = "https://maximozzilla.github.io/nopop/catalogue.json";
     private static final String CHANNEL_ID = "nopop_updates";
 
     @Override

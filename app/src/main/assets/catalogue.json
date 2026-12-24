@@ -7,16 +7,16 @@
    "icon": "🛍️",
    "genre": "App store",
    "name": "NoPop Store",
-   "version": "v1.0",
+   "version": "v1.1",
    "size": "136 KB",
    "desc": "Every NoPop game and app in one place. See what's new, spot updates for apps you already have, and install in one tap.",
    "repo": "nopop-store-android",
-   "tag": "v1.0",
-   "apk": "NoPopStore-v1.0.apk",
+   "tag": "v1.1",
+   "apk": "NoPopStore-v1.1.apk",
    "slug": "nopop-store",
    "pkg": "com.minhas.nopopstore",
-   "downloadUrl": "https://github.com/minhasar/nopop-store-android/releases/download/v1.0/NoPopStore-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/nopop-store.png",
+   "downloadUrl": "https://github.com/maximozzilla/nopop-store-android/releases/download/v1.1/NoPopStore-v1.1.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/nopop-store.png",
    "featured": true,
    "isNew": true
   },
@@ -35,8 +35,8 @@
    "featured": true,
    "updated": true,
    "pkg": "com.minhas.pianotiles",
-   "downloadUrl": "https://github.com/minhasar/piano-tiles-android/releases/download/v4.0/PianoTiles-v4.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/piano-tiles.png"
+   "downloadUrl": "https://github.com/maximozzilla/piano-tiles-android/releases/download/v4.0/PianoTiles-v4.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/piano-tiles.png"
   },
   {
    "cat": "games",
@@ -51,8 +51,8 @@
    "apk": "GoRunJr-v2.1.apk",
    "slug": "go-run-jr",
    "pkg": "com.minhas.gorunjr",
-   "downloadUrl": "https://github.com/minhasar/go-run-jr-android/releases/download/v2.1/GoRunJr-v2.1.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/go-run-jr.png"
+   "downloadUrl": "https://github.com/maximozzilla/go-run-jr-android/releases/download/v2.1/GoRunJr-v2.1.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/go-run-jr.png"
   },
   {
    "cat": "games",
@@ -68,8 +68,8 @@
    "slug": "jewel-grove",
    "featured": true,
    "pkg": "com.minhas.jewelgrove",
-   "downloadUrl": "https://github.com/minhasar/jewel-grove-android/releases/download/v1.1/JewelGrove-v1.1.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/jewel-grove.png"
+   "downloadUrl": "https://github.com/maximozzilla/jewel-grove-android/releases/download/v1.1/JewelGrove-v1.1.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/jewel-grove.png"
   },
   {
    "cat": "games",
@@ -84,8 +84,8 @@
    "apk": "BrickBash-v1.0.apk",
    "slug": "brick-bash",
    "pkg": "com.minhas.brickbash",
-   "downloadUrl": "https://github.com/minhasar/brick-bash-android/releases/download/v1.0/BrickBash-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/brick-bash.png"
+   "downloadUrl": "https://github.com/maximozzilla/brick-bash-android/releases/download/v1.0/BrickBash-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/brick-bash.png"
   },
   {
    "cat": "games",
@@ -100,8 +100,8 @@
    "apk": "SnakeSafari-v1.0.apk",
    "slug": "snake-safari",
    "pkg": "com.minhas.snakesafari",
-   "downloadUrl": "https://github.com/minhasar/snake-safari-android/releases/download/v1.0/SnakeSafari-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/snake-safari.png"
+   "downloadUrl": "https://github.com/maximozzilla/snake-safari-android/releases/download/v1.0/SnakeSafari-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/snake-safari.png"
   },
   {
    "cat": "games",
@@ -116,8 +116,8 @@
    "apk": "ArrowEscape-v1.0.apk",
    "slug": "arrow-escape",
    "pkg": "com.minhas.arrowescape",
-   "downloadUrl": "https://github.com/minhasar/arrow-escape-android/releases/download/v1.0/ArrowEscape-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/arrow-escape.png"
+   "downloadUrl": "https://github.com/maximozzilla/arrow-escape-android/releases/download/v1.0/ArrowEscape-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/arrow-escape.png"
   },
   {
    "cat": "games",
@@ -133,8 +133,8 @@
    "slug": "tile-trio",
    "updated": true,
    "pkg": "com.minhas.tiletrio",
-   "downloadUrl": "https://github.com/minhasar/tile-trio-android/releases/download/v2.0/TileTrio-v2.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/tile-trio.png"
+   "downloadUrl": "https://github.com/maximozzilla/tile-trio-android/releases/download/v2.0/TileTrio-v2.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/tile-trio.png"
   },
   {
    "cat": "games",
@@ -149,8 +149,8 @@
    "apk": "BubbleReef-v1.0.apk",
    "slug": "bubble-reef",
    "pkg": "com.minhas.bubblereef",
-   "downloadUrl": "https://github.com/minhasar/bubble-reef-android/releases/download/v1.0/BubbleReef-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/bubble-reef.png"
+   "downloadUrl": "https://github.com/maximozzilla/bubble-reef-android/releases/download/v1.0/BubbleReef-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/bubble-reef.png"
   },
   {
    "cat": "games",
@@ -166,8 +166,8 @@
    "slug": "word-wander",
    "featured": true,
    "pkg": "com.minhas.wordwander",
-   "downloadUrl": "https://github.com/minhasar/word-wander-android/releases/download/v1.0/WordWander-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/word-wander.png"
+   "downloadUrl": "https://github.com/maximozzilla/word-wander-android/releases/download/v1.0/WordWander-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/word-wander.png"
   },
   {
    "cat": "games",
@@ -182,8 +182,8 @@
    "apk": "RainbowBottles-v1.0.apk",
    "slug": "rainbow-bottles",
    "pkg": "com.minhas.rainbowbottles",
-   "downloadUrl": "https://github.com/minhasar/rainbow-bottles-android/releases/download/v1.0/RainbowBottles-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/rainbow-bottles.png"
+   "downloadUrl": "https://github.com/maximozzilla/rainbow-bottles-android/releases/download/v1.0/RainbowBottles-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/rainbow-bottles.png"
   },
   {
    "cat": "games",
@@ -198,8 +198,8 @@
    "apk": "SkyStack-v1.0.apk",
    "slug": "sky-stack",
    "pkg": "com.minhas.skystack",
-   "downloadUrl": "https://github.com/minhasar/sky-stack-android/releases/download/v1.0/SkyStack-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/sky-stack.png"
+   "downloadUrl": "https://github.com/maximozzilla/sky-stack-android/releases/download/v1.0/SkyStack-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/sky-stack.png"
   },
   {
    "cat": "games",
@@ -214,8 +214,8 @@
    "apk": "SliceSplash-v1.0.apk",
    "slug": "slice-splash",
    "pkg": "com.minhas.slicesplash",
-   "downloadUrl": "https://github.com/minhasar/slice-splash-android/releases/download/v1.0/SliceSplash-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/slice-splash.png"
+   "downloadUrl": "https://github.com/maximozzilla/slice-splash-android/releases/download/v1.0/SliceSplash-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/slice-splash.png"
   },
   {
    "cat": "games",
@@ -231,8 +231,8 @@
    "slug": "tiny-bakery",
    "updated": true,
    "pkg": "com.minhas.tinybakery",
-   "downloadUrl": "https://github.com/minhasar/tiny-bakery-android/releases/download/v3.0/TinyBakery-v3.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/tiny-bakery.png"
+   "downloadUrl": "https://github.com/maximozzilla/tiny-bakery-android/releases/download/v3.0/TinyBakery-v3.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/tiny-bakery.png"
   },
   {
    "cat": "games",
@@ -247,8 +247,8 @@
    "apk": "PairParade-v1.0.apk",
    "slug": "pair-parade",
    "pkg": "com.minhas.pairparade",
-   "downloadUrl": "https://github.com/minhasar/pair-parade-android/releases/download/v1.0/PairParade-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/pair-parade.png"
+   "downloadUrl": "https://github.com/maximozzilla/pair-parade-android/releases/download/v1.0/PairParade-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/pair-parade.png"
   },
   {
    "cat": "games",
@@ -263,8 +263,8 @@
    "apk": "GemSweep-v1.0.apk",
    "slug": "gem-sweep",
    "pkg": "com.minhas.gemsweep",
-   "downloadUrl": "https://github.com/minhasar/gem-sweep-android/releases/download/v1.0/GemSweep-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/gem-sweep.png"
+   "downloadUrl": "https://github.com/maximozzilla/gem-sweep-android/releases/download/v1.0/GemSweep-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/gem-sweep.png"
   },
   {
    "cat": "games",
@@ -280,8 +280,8 @@
    "slug": "catapult-cove",
    "updated": true,
    "pkg": "com.minhas.catapultcove",
-   "downloadUrl": "https://github.com/minhasar/catapult-cove-android/releases/download/v2.0/CatapultCove-v2.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/catapult-cove.png"
+   "downloadUrl": "https://github.com/maximozzilla/catapult-cove-android/releases/download/v2.0/CatapultCove-v2.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/catapult-cove.png"
   },
   {
    "cat": "games",
@@ -296,8 +296,8 @@
    "apk": "HoopHero-v1.0.apk",
    "slug": "hoop-hero",
    "pkg": "com.minhas.hoophero",
-   "downloadUrl": "https://github.com/minhasar/hoop-hero-android/releases/download/v1.0/HoopHero-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/hoop-hero.png"
+   "downloadUrl": "https://github.com/maximozzilla/hoop-hero-android/releases/download/v1.0/HoopHero-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/hoop-hero.png"
   },
   {
    "cat": "games",
@@ -312,8 +312,8 @@
    "apk": "CheckersCove-v1.0.apk",
    "slug": "checkers-cove",
    "pkg": "com.minhas.checkerscove",
-   "downloadUrl": "https://github.com/minhasar/checkers-cove-android/releases/download/v1.0/CheckersCove-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/checkers-cove.png"
+   "downloadUrl": "https://github.com/maximozzilla/checkers-cove-android/releases/download/v1.0/CheckersCove-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/checkers-cove.png"
   },
   {
    "cat": "games",
@@ -329,8 +329,8 @@
    "slug": "card-cove",
    "isNew": true,
    "pkg": "com.minhas.cardcove",
-   "downloadUrl": "https://github.com/minhasar/card-cove-android/releases/download/v1.0/CardCove-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/card-cove.png"
+   "downloadUrl": "https://github.com/maximozzilla/card-cove-android/releases/download/v1.0/CardCove-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/card-cove.png"
   },
   {
    "cat": "games",
@@ -346,8 +346,8 @@
    "slug": "lantern-pairs",
    "isNew": true,
    "pkg": "com.minhas.lanternpairs",
-   "downloadUrl": "https://github.com/minhasar/lantern-pairs-android/releases/download/v1.0/LanternPairs-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/lantern-pairs.png"
+   "downloadUrl": "https://github.com/maximozzilla/lantern-pairs-android/releases/download/v1.0/LanternPairs-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/lantern-pairs.png"
   },
   {
    "cat": "games",
@@ -363,8 +363,8 @@
    "slug": "pocket-greens",
    "isNew": true,
    "pkg": "com.minhas.pocketgreens",
-   "downloadUrl": "https://github.com/minhasar/pocket-greens-android/releases/download/v1.0/PocketGreens-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/pocket-greens.png"
+   "downloadUrl": "https://github.com/maximozzilla/pocket-greens-android/releases/download/v1.0/PocketGreens-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/pocket-greens.png"
   },
   {
    "cat": "games",
@@ -380,8 +380,8 @@
    "slug": "draw-guess-party",
    "isNew": true,
    "pkg": "com.minhas.drawguessparty",
-   "downloadUrl": "https://github.com/minhasar/draw-guess-party-android/releases/download/v1.0/DrawGuessParty-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/draw-guess-party.png"
+   "downloadUrl": "https://github.com/maximozzilla/draw-guess-party-android/releases/download/v1.0/DrawGuessParty-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/draw-guess-party.png"
   },
   {
    "cat": "games",
@@ -397,8 +397,8 @@
    "slug": "tower-guard",
    "isNew": true,
    "pkg": "com.minhas.towerguard",
-   "downloadUrl": "https://github.com/minhasar/tower-guard-android/releases/download/v1.0/TowerGuard-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/tower-guard.png"
+   "downloadUrl": "https://github.com/maximozzilla/tower-guard-android/releases/download/v1.0/TowerGuard-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/tower-guard.png"
   },
   {
    "cat": "games",
@@ -414,8 +414,8 @@
    "slug": "maze-dash",
    "isNew": true,
    "pkg": "com.minhas.mazedash",
-   "downloadUrl": "https://github.com/minhasar/maze-dash-android/releases/download/v1.0/MazeDash-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/maze-dash.png"
+   "downloadUrl": "https://github.com/maximozzilla/maze-dash-android/releases/download/v1.0/MazeDash-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/maze-dash.png"
   },
   {
    "cat": "learning",
@@ -430,8 +430,8 @@
    "apk": "StarHabits-v1.0.apk",
    "slug": "star-habits",
    "pkg": "com.minhas.starhabits",
-   "downloadUrl": "https://github.com/minhasar/star-habits-android/releases/download/v1.0/StarHabits-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/star-habits.png"
+   "downloadUrl": "https://github.com/maximozzilla/star-habits-android/releases/download/v1.0/StarHabits-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/star-habits.png"
   },
   {
    "cat": "learning",
@@ -445,7 +445,7 @@
    "tag": "v1.0",
    "apk": "ProfPM-v1.0.apk",
    "pkg": "com.maximozzilla.profpm",
-   "downloadUrl": "https://github.com/minhasar/BesTeam/releases/download/v1.0/ProfPM-v1.0.apk"
+   "downloadUrl": "https://github.com/maximozzilla/BesTeam/releases/download/v1.0/ProfPM-v1.0.apk"
   },
   {
    "cat": "learning",
@@ -459,7 +459,7 @@
    "tag": "v1.0",
    "apk": "ScoolDay-v1.0.apk",
    "pkg": "com.maximozzilla.sCoolDay",
-   "downloadUrl": "https://github.com/minhasar/ScoolDay/releases/download/v1.0/ScoolDay-v1.0.apk"
+   "downloadUrl": "https://github.com/maximozzilla/ScoolDay/releases/download/v1.0/ScoolDay-v1.0.apk"
   },
   {
    "cat": "tools",
@@ -473,7 +473,7 @@
    "tag": "v1.0",
    "apk": "PhoneSummary-v1.0.apk",
    "pkg": "com.phonesummary",
-   "downloadUrl": "https://github.com/minhasar/PhoneSummary/releases/download/v1.0/PhoneSummary-v1.0.apk"
+   "downloadUrl": "https://github.com/maximozzilla/PhoneSummary/releases/download/v1.0/PhoneSummary-v1.0.apk"
   },
   {
    "cat": "tools",
@@ -501,8 +501,8 @@
    "slug": "quickqr",
    "isNew": true,
    "pkg": "com.minhas.quickqr",
-   "downloadUrl": "https://github.com/minhasar/quickqr-android/releases/download/v1.0/QuickQR-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/quickqr.png"
+   "downloadUrl": "https://github.com/maximozzilla/quickqr-android/releases/download/v1.0/QuickQR-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/quickqr.png"
   },
   {
    "cat": "tools",
@@ -518,8 +518,8 @@
    "slug": "notenest",
    "isNew": true,
    "pkg": "com.minhas.notenest",
-   "downloadUrl": "https://github.com/minhasar/notenest-android/releases/download/v1.0/NoteNest-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/notenest.png"
+   "downloadUrl": "https://github.com/maximozzilla/notenest-android/releases/download/v1.0/NoteNest-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/notenest.png"
   },
   {
    "cat": "tools",
@@ -535,8 +535,8 @@
    "slug": "splitfair",
    "isNew": true,
    "pkg": "com.minhas.splitfair",
-   "downloadUrl": "https://github.com/minhasar/splitfair-android/releases/download/v1.0/SplitFair-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/splitfair.png"
+   "downloadUrl": "https://github.com/maximozzilla/splitfair-android/releases/download/v1.0/SplitFair-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/splitfair.png"
   },
   {
    "cat": "tools",
@@ -552,8 +552,8 @@
    "slug": "convertkit",
    "isNew": true,
    "pkg": "com.minhas.convertkit",
-   "downloadUrl": "https://github.com/minhasar/convertkit-android/releases/download/v1.0/ConvertKit-v1.0.apk",
-   "iconUrl": "https://minhasar.github.io/nopop/icons/convertkit.png"
+   "downloadUrl": "https://github.com/maximozzilla/convertkit-android/releases/download/v1.0/ConvertKit-v1.0.apk",
+   "iconUrl": "https://maximozzilla.github.io/nopop/icons/convertkit.png"
   }
  ]
 }

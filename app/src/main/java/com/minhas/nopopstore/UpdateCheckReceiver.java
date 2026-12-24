@@ -47,7 +47,10 @@ public class UpdateCheckReceiver extends BroadcastReceiver {
     }
 
     static void check(Context ctx) throws Exception {
-        String json = fetch(CATALOGUE_URL);
+        String json = fetch(CATALOGUE_URL + "?t=" + System.currentTimeMillis());
+        // Save for instant render next time the store opens.
+        ctx.getSharedPreferences(UpdateScheduler.PREFS, Context.MODE_PRIVATE)
+                .edit().putString("saved_catalogue", json).apply();
         JSONObject root = new JSONObject(json);
         JSONArray apps = root.getJSONArray("apps");
         SharedPreferences prefs = ctx.getSharedPreferences(UpdateScheduler.PREFS, Context.MODE_PRIVATE);
@@ -63,7 +66,7 @@ public class UpdateCheckReceiver extends BroadcastReceiver {
             String pkg = a.optString("pkg");
             String version = a.optString("version").replace("v", "");
             names.append(name).append('|');
-            if (pkg.isEmpty() || pkg.equals(ctx.getPackageName())) continue;
+            if (pkg.isEmpty()) continue;
             String installed = null;
             try {
                 PackageInfo info = pm.getPackageInfo(pkg, 0);
@@ -71,7 +74,7 @@ public class UpdateCheckReceiver extends BroadcastReceiver {
             } catch (PackageManager.NameNotFoundException ignored) { }
             if (installed != null && compareVersions(version, installed) > 0) {
                 updates.add(name + " " + a.optString("version"));
-            } else if (installed == null && !lastSeen.isEmpty() && !lastSeen.contains(name + "|")) {
+            } else if (installed == null && !pkg.equals(ctx.getPackageName()) && !lastSeen.isEmpty() && !lastSeen.contains(name + "|")) {
                 fresh.add(name);
             }
         }
@@ -131,7 +134,9 @@ public class UpdateCheckReceiver extends BroadcastReceiver {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(10000);
         c.setReadTimeout(15000);
-        c.setRequestProperty("User-Agent", "NoPopStore/1.0");
+        c.setRequestProperty("User-Agent", "NoPopStore/1.2");
+        c.setRequestProperty("Cache-Control", "no-cache");
+        c.setUseCaches(false);
         StringBuilder sb = new StringBuilder();
         try (BufferedReader r = new BufferedReader(
                 new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8))) {

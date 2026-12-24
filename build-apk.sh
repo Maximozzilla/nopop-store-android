@@ -12,7 +12,7 @@ BT="$SDK/build-tools/34.0.0"
 ANDROID_JAR="$SDK/platforms/android-34/android.jar"
 APP=app/src/main
 BUILD=build
-APK="$BUILD/NoPopStore-v1.1.apk"
+APK="$BUILD/NoPopStore-v1.2.apk"
 
 KEYSTORE="${KEYSTORE:-debug.keystore}"
 KEY_ALIAS="${KEY_ALIAS:-androiddebugkey}"

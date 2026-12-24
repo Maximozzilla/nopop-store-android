@@ -29,7 +29,7 @@ apps are added daily, and existing apps are upgraded weekly.
 
 ## Install
 
-[⬇ Download NoPopStore-v1.1.apk](https://github.com/maximozzilla/nopop-store-android/releases/download/v1.1/NoPopStore-v1.1.apk)
+[⬇ Download NoPopStore-v1.2.apk](https://github.com/maximozzilla/nopop-store-android/releases/download/v1.2/NoPopStore-v1.2.apk)
 on your phone and open it. Android may ask you to allow installs from
 your browser once, and NoPop Store will ask once to be allowed to
 install the apps you pick. Browse everything at
@@ -45,6 +45,6 @@ export ANDROID_SDK_ROOT=/path/to/android-sdk
 ./build-apk.sh
 ```
 
-This produces `build/NoPopStore-v1.1.apk`.
+This produces `build/NoPopStore-v1.2.apk`.
 
 NoPop by Maximozzilla.

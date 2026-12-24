@@ -33,6 +33,16 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         UpdateScheduler.schedule(this);
+        // Ask once for notification permission (background update alerts).
+        android.content.SharedPreferences prefs =
+                getSharedPreferences(UpdateScheduler.PREFS, MODE_PRIVATE);
+        if (Build.VERSION.SDK_INT >= 33
+                && !prefs.getBoolean("notif_asked", false)
+                && UpdateScheduler.notificationsEnabled(this)) {
+            prefs.edit().putBoolean("notif_asked", true).apply();
+            requestPermissions(new String[]{
+                    "android.permission.POST_NOTIFICATIONS"}, 5);
+        }
 
         webView = new WebView(this);
         webView.setLayoutParams(new android.view.ViewGroup.LayoutParams(
@@ -113,6 +123,13 @@ public class MainActivity extends Activity {
                 } catch (Exception ignored) { }
             }
             return out.toString();
+        }
+
+        /** Catalogue saved by the background check, for instant render. */
+        @JavascriptInterface
+        public String getSavedCatalogue() {
+            return getSharedPreferences(UpdateScheduler.PREFS, MODE_PRIVATE)
+                    .getString("saved_catalogue", "");
         }
 
         @JavascriptInterface
@@ -196,7 +213,7 @@ public class MainActivity extends Activity {
                     c.setInstanceFollowRedirects(true);
                     c.setConnectTimeout(15000);
                     c.setReadTimeout(30000);
-                    c.setRequestProperty("User-Agent", "NoPopStore/1.0");
+                    c.setRequestProperty("User-Agent", "NoPopStore/1.2");
                     int total = c.getContentLength();
                     try (InputStream in = c.getInputStream();
                          FileOutputStream fos = new FileOutputStream(out)) {

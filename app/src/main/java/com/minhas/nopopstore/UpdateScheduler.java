@@ -32,22 +32,27 @@ public class UpdateScheduler {
 
     public static void schedule(Context ctx) {
         if (!notificationsEnabled(ctx)) return;
+        // Do not reset the alarm on every app open (that postponed it forever).
+        if (pendingIntent(ctx, true) != null) return;
         AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
-        PendingIntent pi = pendingIntent(ctx);
-        long first = SystemClock.elapsedRealtime() + DAY_MS;
+        PendingIntent pi = pendingIntent(ctx, false);
+        long first = SystemClock.elapsedRealtime() + 6L * 60 * 60 * 1000;
         // Inexact repeating: no exact-alarm permission needed, battery friendly.
         am.setInexactRepeating(AlarmManager.ELAPSED_REALTIME_WAKEUP, first, DAY_MS, pi);
     }
 
     public static void cancel(Context ctx) {
         AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
-        if (am != null) am.cancel(pendingIntent(ctx));
+        PendingIntent pi = pendingIntent(ctx, false);
+        if (am != null) am.cancel(pi);
+        pi.cancel(); // so re-enabling can schedule again
     }
 
-    private static PendingIntent pendingIntent(Context ctx) {
+    private static PendingIntent pendingIntent(Context ctx, boolean noCreate) {
         Intent i = new Intent(ctx, UpdateCheckReceiver.class);
-        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+        int flags = noCreate ? PendingIntent.FLAG_NO_CREATE
+                             : PendingIntent.FLAG_UPDATE_CURRENT;
         if (Build.VERSION.SDK_INT >= 23) flags |= PendingIntent.FLAG_IMMUTABLE;
         return PendingIntent.getBroadcast(ctx, 42, i, flags);
     }

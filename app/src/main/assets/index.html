@@ -102,7 +102,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px 16px 6
   <section class="settings">
     <h2 style="margin-top:2px">⚙️ Settings</h2>
     <div class="row"><div class="meta"><h3>Update notifications</h3>
-      <div class="sub">Once-a-day check for new apps &amp; updates. Android may delay it to save battery — opening the store always checks instantly.</div></div>
+      <div class="sub">Daily background check for new apps &amp; updates, even when the store is closed. Android may delay it to save battery.</div></div>
       <button class="switch" id="notifSwitch" aria-label="Toggle update notifications"></button></div>
     <div class="row"><div class="meta"><h3>Install permission</h3>
       <div class="sub" id="installPermText">Needed once so NoPop Store can install the apps you pick.</div></div>
@@ -147,7 +147,7 @@ function displayName(a){ return (a.cat==="games" ? "NoPop " : "") + a.name; }
 function updatesList(){ return apps.filter(function(a){ return stateOf(a)==="update"; }); }
 
 function iconHtml(a){
-  var img = a.iconUrl ? '<img src="'+esc(a.iconUrl)+'" alt="" loading="lazy" onerror="this.remove()">' : "";
+  var img = a.iconUrl ? '<img src="'+esc(a.iconUrl)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : "";
   return '<div class="icon">'+esc(a.icon||"📦")+img+"</div>";
 }
 function pillsHtml(a){
@@ -204,7 +204,7 @@ function render(){
   $("featuredWrap").style.display=(filter==="all"&&!query)?"":"none";
   $("rail").innerHTML=feat.map(function(a){
     return '<article class="feat" data-open="'+esc(a.pkg)+'"><div class="fi">'+
-      esc(a.icon||"📦")+(a.iconUrl?'<img src="'+esc(a.iconUrl)+'" alt="" onerror="this.remove()">':"")+
+      esc(a.icon||"📦")+(a.iconUrl?'<img src="'+esc(a.iconUrl)+'" alt="" decoding="async" onerror="this.remove()">':"")+
       "</div><h3>"+esc(displayName(a))+"</h3><p>"+esc(a.desc)+"</p>"+pillsHtml(a)+"</article>";
   }).join("");
 
@@ -248,7 +248,12 @@ function act(action,pkg){
   downloading[pkg]=0; render();
   native.downloadAndInstall(pkg, a.downloadUrl, a.apk);
 }
-window.__nopopDownloadProgress=function(pkg,pct){ downloading[pkg]=pct; render(); };
+window.__nopopDownloadProgress=function(pkg,pct){ downloading[pkg]=pct;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pkg]"),function(el){
+    if(el.getAttribute("data-pkg")===pkg) el.textContent=pct+"%"; });
+  var bar=document.querySelector("#dlProg i"); if(bar) bar.style.width=pct+"%";
+  var big=document.querySelector(".bigbtn[disabled]");
+  if(big&&current&&current.pkg===pkg) big.textContent="Downloading\u2026 "+pct+"%"; };
 window.__nopopDownloadDone=function(pkg){ delete downloading[pkg]; render();
   toast("Downloaded — tap Install to finish"); };
 window.__nopopDownloadError=function(pkg,msg){ delete downloading[pkg]; render(); toast(msg); };
@@ -295,44 +300,73 @@ function renderPanel(a,keepScroll){
 }
 
 function refreshInstalled(){
-  if(!native || !apps.length) return;
+  if(!native || !apps.length) return false;
   try{
-    installed=JSON.parse(native.getInstalledVersions(
+    var next=JSON.parse(native.getInstalledVersions(
       apps.map(function(a){return a.pkg;}).join(","))||"{}");
-  }catch(e){ installed={}; }
+    if(JSON.stringify(next)===JSON.stringify(installed)) return false;
+    installed=next; return true;
+  }catch(e){ return false; }
 }
-window.__nopopRefreshInstalled=function(){ refreshInstalled(); render(); };
+window.__nopopRefreshInstalled=function(){ if(refreshInstalled()) render(); };
 
+var lastCatJson="", lastFetch=0, fetching=false;
 function setCatalogue(data,source){
+  var json=JSON.stringify(data);
+  if(json===lastCatJson){ $("catStatus").textContent=apps.length+" apps \u00b7 "+source; return; }
+  lastCatJson=json;
   apps=(data&&data.apps)||[];
-  try{ localStorage.setItem("nopop_catalogue",JSON.stringify(data)); }catch(e){}
+  try{ localStorage.setItem("nopop_catalogue",json); }catch(e){}
   refreshInstalled(); render();
-  $("catStatus").textContent=apps.length+" apps · "+source+
-    (data.updated?" · catalogue "+data.updated:"");
+  $("catStatus").textContent=apps.length+" apps \u00b7 "+source+
+    (data.updated?" \u00b7 catalogue "+data.updated:"");
 }
-function loadCatalogue(){
-  // 1) cached copy instantly (offline), 2) live fetch, 3) embedded fallback
-  try{
-    var cached=localStorage.getItem("nopop_catalogue");
-    if(cached) setCatalogue(JSON.parse(cached),"saved copy");
-  }catch(e){}
-  fetch(CATALOGUE_URL,{cache:"no-cache"}).then(function(r){
+function fetchJson(url,ms){
+  var ctl=("AbortController" in window)?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort();},ms):null;
+  return fetch(url,ctl?{signal:ctl.signal}:{}).then(function(r){
+    if(timer)clearTimeout(timer);
     if(!r.ok) throw new Error(r.status); return r.json();
-  }).then(function(d){ setCatalogue(d,"up to date"); })
-  .catch(function(){
-    if(apps.length){ $("catStatus").textContent=apps.length+" apps · offline (saved copy)"; return; }
-    fetch(FALLBACK_URL).then(function(r){ return r.json(); })
-      .then(function(d){ setCatalogue(d,"built-in copy"); })
-      .catch(function(){ $("catStatus").textContent="Catalogue unavailable"; });
   });
 }
+function loadCatalogue(force){
+  // Instant render: background-saved, then localStorage, then embedded copy.
+  // Network refresh happens behind it (stale-while-revalidate).
+  var shown=false;
+  try{
+    if(native&&native.getSavedCatalogue){
+      var bg=native.getSavedCatalogue();
+      if(bg){ setCatalogue(JSON.parse(bg),"saved copy"); shown=true; }
+    }
+  }catch(e){}
+  if(!shown) try{
+    var cached=localStorage.getItem("nopop_catalogue");
+    if(cached){ setCatalogue(JSON.parse(cached),"saved copy"); shown=true; }
+  }catch(e){}
+  if(!shown) fetchJson(FALLBACK_URL,3000)
+    .then(function(d){ if(!apps.length) setCatalogue(d,"built-in copy"); })
+    .catch(function(){});
+  var age=Date.now()-lastFetch;
+  if(fetching||(!force&&lastFetch&&age<15*60*1000)) return;
+  fetching=true;
+  // Cache-bust only on manual refresh / very stale, to bypass Pages CDN lag.
+  var url=CATALOGUE_URL+((force||age>6*60*60*1000)?("?t="+Date.now()):"");
+  fetchJson(url,8000).then(function(d){
+    lastFetch=Date.now(); setCatalogue(d,"up to date");
+  }).catch(function(){
+    if(apps.length) $("catStatus").textContent=apps.length+" apps \u00b7 offline (saved copy)";
+  }).then(function(){ fetching=false; });
+}
 
-$("q").addEventListener("input",function(){ query=this.value.trim().toLowerCase(); render(); });
+var searchTimer=null;
+$("q").addEventListener("input",function(){ var v=this.value;
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(function(){ query=v.trim().toLowerCase(); render(); },120); });
 $("chips").addEventListener("click",function(e){
   var b=e.target.closest("[data-filter]"); if(!b) return;
   filter=b.getAttribute("data-filter"); render();
 });
-$("refreshBtn").onclick=function(){ loadCatalogue(); toast("Checking for the latest catalogue…"); };
+$("refreshBtn").onclick=function(){ loadCatalogue(true); toast("Checking for the latest catalogue…"); };
 
 function syncSettings(){
   var sw=$("notifSwitch");
@@ -350,7 +384,7 @@ $("notifSwitch").onclick=function(){
 };
 $("installPermBtn").onclick=function(){ if(native) native.openInstallSettings(); };
 document.addEventListener("visibilitychange",function(){
-  if(!document.hidden){ refreshInstalled(); render(); syncSettings(); }
+  if(!document.hidden){ if(refreshInstalled()) render(); loadCatalogue(false); syncSettings(); }
 });
 
 loadCatalogue(); syncSettings(); render();
